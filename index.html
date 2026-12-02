@@ -252,8 +252,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
     <div class="sum" id="sum"></div>
     <div class="pact">
       <button class="btn primary wide" type="button" id="share">Send my list</button>
+      <button class="btn ghost" type="button" id="copy">Copy list</button>
       <button class="btn ghost" type="button" id="printlist">Print list</button>
-      <button class="btn ghost" type="button" id="clear">Clear list</button>
+      <button class="btn ghost wide" type="button" id="clear">Clear list</button>
     </div>
   </div>
 </div>
@@ -598,6 +599,7 @@ $('#share').addEventListener('click', async () => {
   if (navigator.share){ try { await navigator.share({title: 'Staff holiday order', text: txt}); return; } catch(e) { if (e.name === 'AbortError') return; } }
   if (await copyText(txt)) toast('List copied - paste it into an email or Slack message');
 });
+$('#copy').addEventListener('click', async () => { if (!list.length || needName()) return; toast(await copyText(listText()) ? 'List copied' : 'Could not copy'); });
 $('#printlist').addEventListener('click', () => {
   if (!list.length || needName()) return;
   const w = window.open('', '_blank'); if (!w) return;
