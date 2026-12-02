@@ -472,6 +472,8 @@ function filter(){
   const raw = $('#q').value.trim();
   const q = raw.toLowerCase();
   $('#clr').style.display = raw ? 'block' : 'none';
+  // While searching, results come first: hide the staff note and free add-ons
+  $('#freesec').style.display = $('#staffnote').style.display = raw ? 'none' : '';
   const cm = raw.toUpperCase().replace(/\s+/g, '').match(/^([A-Z]{2,})(\d+)?$/);
   const code = cm ? {p: cm[1], n: cm[2] ? +cm[2] : null} : null;
   let total = 0;
