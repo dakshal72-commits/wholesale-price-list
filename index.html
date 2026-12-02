@@ -127,6 +127,14 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
 .toast.on{opacity:1}
 .lb .add{margin-top:0;font-size:15px;padding:10px 18px;background:#fff}
 .lb .add.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.freesec{margin:0 0 22px}
+.freesec h2{font-size:19px;margin:0 0 4px}
+.freesec p{margin:0 0 10px;color:var(--muted);font-size:13px}
+.fgroup{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.fgroup h4{margin:0;font-size:15px}.fgroup h4 small{font-weight:500;color:var(--muted);font-size:12.5px;margin-left:6px}
+.fgroup .vgrid{margin-top:8px}
+.vph{width:100%;aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted);padding:6px}
+.li .free{color:#2f7a3b;font-weight:700}
 .vnote{grid-column:1/-1;font-size:12px;color:var(--muted)}
 .lb{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;z-index:20;padding:16px;flex-direction:column;gap:12px}
 .lb.on{display:flex}
@@ -163,7 +171,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
   @page{size:letter;margin:12mm}
   :root{--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#ccc;--accent:#9c2f1f}
   body{font-size:10px}
-  .bar,.actions,.empty,.thumb,.lb,.vbtn,.vgrid,.add,.staff,.listbar,.drawer,.toast{display:none!important}
+  .bar,.actions,.empty,.thumb,.lb,.vbtn,.vgrid,.add,.staff,.freesec,.listbar,.drawer,.toast{display:none!important}
   .item.has-img .meta{grid-column:3}.item.has-img .price{grid-column:4}.item.has-img .codes,.item.has-img .note{grid-column:2/4}
   header.top{padding:0 0 6px}
   h1{font-size:20px;margin:2px 0 4px}
@@ -213,6 +221,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
 <main class="wrap">
   <div class="staff" id="staffnote"><b>Staff holiday order:</b> tap <b>+ Add</b> on the designs you want, then open <b>My list</b> to send it.
     Staff price is wholesale less 10%, with a $100 allowance. Pick-up only.</div>
+  <section class="freesec" id="freesec"></section>
   <div id="cats"></div>
   <p class="empty" id="empty">No products match your search.</p>
   <div class="legend">
@@ -283,13 +292,29 @@ DATA.forEach((c, ci) => c.items.forEach(it => {
 
 // ---------- Staff shopping list (saved on this phone/computer only) ----------
 const STAFF = {discount: 0.10, allowance: 100};
+// Free add-on items for the staff order (limits are combined per group)
+const FREE = [
+  {id: 'ECLOTH', name: 'Eco Cloths', skus: ['ECLOTH38', 'ECLOTH39', 'ECLOTH40'], cap: 24},
+  {id: 'SCRUN', name: 'Hair Scrunchies', skus: ['SCRUN30', 'SCRUN31'], cap: 24},
+  {id: 'DECALS', name: 'Assorted unpackaged disc decals', skus: ['DECALS'], cap: 24, label: 'Assorted'},
+  {id: 'MASKS', name: 'Masks or BGs', skus: ['MASKS'], cap: 0, label: 'Masks or BGs'},
+];
+const VBYSKU = {};
+items.forEach(it => it.v.forEach(v => { if (!VBYSKU[v.sku]) VBYSKU[v.sku] = v; }));
+const freeGroup = key => FREE.find(g => g.skus.includes(key.split('|')[1]));
 const LKEY = 'nnw-staff-list-v1';
 let list = [];   // [{key: '<item index>|<SKU>', qty}]
 try { list = JSON.parse(localStorage.getItem(LKEY) || '[]').filter(x => x && x.key && x.qty > 0); } catch(e) { list = []; }
 function saveList(){ try { localStorage.setItem(LKEY, JSON.stringify(list)); } catch(e) {} }
 const mult = it => Math.max(1, parseInt(it.mult, 10) || 1);
 function lookup(key){
-  const [i, sku] = key.split('|'); const it = items[+i];
+  const [i, sku] = key.split('|');
+  if (i === 'free'){
+    const g = freeGroup(key); if (!g) return null;
+    const v = VBYSKU[sku] || {sku: g.label || sku, design: '', artist: '', img: ''};
+    return {free: g, it: {name: g.name + ' (free)', price: 0, mult: '1'}, v};
+  }
+  const it = items[+i];
   return it ? {it, v: it.v.find(x => x.sku === sku) || {sku, design: '', artist: '', img: it.img}} : null;
 }
 function addBtn(i, sku){ return `<button class="add" type="button" data-key="${i}|${esc(sku)}">+ Add</button>`; }
@@ -303,9 +328,24 @@ function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add
 function addToList(key){
   const f = lookup(key); if (!f) return;
   const e = list.find(x => x.key === key), m = mult(f.it);
+  if (f.free && !freeRoom(f.free, m)) return;
   if (e) e.qty += m; else list.push({key, qty: m});
   saveList(); refreshList();
-  toast(`Added ${m} × ${f.v.sku}${m > 1 ? ' (sold in multiples of ' + m + ')' : ''}`);
+  toast(f.free ? `Added 1 free ${f.free.label || f.v.sku}` : `Added ${m} × ${f.v.sku}${m > 1 ? ' (sold in multiples of ' + m + ')' : ''}`);
+}
+function freeRoom(g, add){
+  if (!g.cap) return true;
+  const used = list.filter(x => x.key.startsWith('free|') && freeGroup(x.key) === g).reduce((a, x) => a + x.qty, 0);
+  if (used + add > g.cap){ toast(`${g.name}: up to ${g.cap} free in total`); return false; }
+  return true;
+}
+function renderFree(){
+  $('#freesec').innerHTML = `<h2>Free add-ons</h2><p>Free with your staff order. Add them to your list so they're included.</p>` +
+    FREE.map(g => `<div class="fgroup"><h4>${esc(g.name)}<small>${g.cap ? 'up to ' + g.cap + ' combined' : 'unlimited'}</small></h4>
+      <div class="vgrid">${g.skus.map(sku => { const v = VBYSKU[sku];
+        return `<div class="vcard">${v ? `<img src="${esc(v.img)}" alt="" loading="lazy"><b>${esc(sku)}</b><span>${esc(v.design)}</span>`
+          : `<div class="vph">${esc(g.label || g.name)}</div><b>&nbsp;</b>`}
+          <button class="add" type="button" data-key="free|${esc(sku)}">+ Add</button></div>`; }).join('')}</div></div>`).join('');
 }
 function totals(){
   const sub = list.reduce((a, x) => { const f = lookup(x.key); return a + (f ? (f.it.price || 0) * x.qty : 0); }, 0);
@@ -319,11 +359,11 @@ function refreshList(){
   bar.textContent = `My list · ${T.units} item${T.units === 1 ? '' : 's'} · ${money(T.tot)}`;
   $('#lines').innerHTML = list.length ? list.map(x => {
     const f = lookup(x.key); if (!f) return '';
-    return `<div class="li" data-key="${esc(x.key)}"><img src="${esc(f.v.img)}" alt="">
-      <div class="t">${esc(f.v.sku)}${f.v.design ? ' · ' + esc(f.v.design) : ''}<small>${esc(f.it.name)} · ${money(f.it.price)} each</small></div>
-      <div class="lt">${money((f.it.price || 0) * x.qty)}</div>
+    return `<div class="li" data-key="${esc(x.key)}">${f.v.img ? `<img src="${esc(f.v.img)}" alt="">` : '<div class="vph" style="width:48px;height:48px;grid-row:1/span 2">Free</div>'}
+      <div class="t">${f.free && !f.v.design ? esc(f.free.name) : esc(f.v.sku)}${f.v.design ? ' · ' + esc(f.v.design) : ''}<small>${f.free && !f.v.design ? 'Free add-on' : esc(f.it.name)}${f.free ? '' : ' · ' + money(f.it.price) + ' each'}</small></div>
+      <div class="lt">${f.free ? '<span class="free">Free</span>' : money((f.it.price || 0) * x.qty)}</div>
       <div class="step"><span class="q"><button type="button" data-d="-1" aria-label="Less">&minus;</button><b>${x.qty}</b><button type="button" data-d="1" aria-label="More">+</button></span>
-      ${mult(f.it) > 1 ? `<small>multiples of ${mult(f.it)}</small>` : ''}</div></div>`;
+      ${f.free ? (f.free.cap ? `<small>up to ${f.free.cap} combined</small>` : '') : mult(f.it) > 1 ? `<small>multiples of ${mult(f.it)}</small>` : ''}</div></div>`;
   }).join('') : '<p class="pempty">Your list is empty. Tap + Add on any design.</p>';
   $('#sum').innerHTML = `<div><span>Wholesale subtotal</span><span>${money(T.sub)}</span></div>
     <div><span>Staff discount (${STAFF.discount * 100}%)</span><span>&minus;${money(T.disc)}</span></div>
@@ -332,12 +372,15 @@ function refreshList(){
       : `<div class="over"><span>Over your $${STAFF.allowance} allowance</span><span>${money(-T.left)}</span></div>
          <span class="hint">You pay the difference before the order is processed (credit card payments are charged tax).</span>`}`;
 }
+// What gets sent to Melba: product info only (no prices)
 function listText(){
-  const T = totals(), who = ($('#who').value || '').trim();
-  const lines = list.map(x => { const f = lookup(x.key); return f ? `${x.qty} x ${f.v.sku} - ${f.it.name}${f.v.design ? ' (' + f.v.design + ')' : ''} @ ${money(f.it.price)} = ${money((f.it.price || 0) * x.qty)}` : ''; }).filter(Boolean);
-  return [`Staff holiday order${who ? ' - ' + who : ''}`, '', ...lines, '',
-    `Wholesale subtotal: ${money(T.sub)}`, `Staff discount (${STAFF.discount * 100}%): -${money(T.disc)}`, `Total: ${money(T.tot)}`,
-    T.left >= 0 ? `Left of $${STAFF.allowance} allowance: ${money(T.left)}` : `Over $${STAFF.allowance} allowance (to pay): ${money(-T.left)}`].join('\n');
+  const who = ($('#who').value || '').trim();
+  const line = x => { const f = lookup(x.key); if (!f) return '';
+    return f.free ? `${x.qty} x ${f.v.design ? f.v.sku + ' - ' + f.free.name + ' (' + f.v.design + ')' : f.free.name}`
+                  : `${x.qty} x ${f.v.sku} - ${f.it.name}${f.v.design ? ' (' + f.v.design + ')' : ''}`; };
+  const paid = list.filter(x => !x.key.startsWith('free|')).map(line).filter(Boolean);
+  const free = list.filter(x => x.key.startsWith('free|')).map(line).filter(Boolean);
+  return [`Staff holiday order${who ? ' - ' + who : ''}`, '', ...paid, ...(free.length ? ['', 'Free items:', ...free] : [])].join('\n');
 }
 async function copyText(txt){
   try { await navigator.clipboard.writeText(txt); return true; } catch(e) {
@@ -514,6 +557,7 @@ $('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') clos
 $('#lines').addEventListener('click', e => {
   const b = e.target.closest('button[data-d]'); if (!b) return;
   const key = b.closest('.li').dataset.key, x = list.find(y => y.key === key), f = lookup(key);
+  if (f.free && +b.dataset.d > 0 && !freeRoom(f.free, 1)) return;
   x.qty += (+b.dataset.d) * mult(f.it);
   if (x.qty <= 0) list = list.filter(y => y !== x);
   saveList(); refreshList();
@@ -536,6 +580,7 @@ $('#printlist').addEventListener('click', () => {
     + esc(listText()) + '</pre><script>window.onload=function(){window.print()}<\/script>');
   w.document.close();
 });
+renderFree();
 $('#clear').addEventListener('click', () => { if (list.length && confirm('Remove everything from your list?')){ list = []; saveList(); refreshList(); } });
 refreshList();
 // Opened as a local file there is no PDF next to it, so fall back to the print dialog
