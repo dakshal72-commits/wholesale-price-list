@@ -70,8 +70,10 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
 .thumb{grid-row:1/span 4;width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--chip);cursor:zoom-in;border:0;padding:0}
 .thumb img{width:100%;height:100%;object-fit:cover;border-radius:10px;display:block}
 .item.has-img .meta,.item.has-img .codes,.item.has-img .note{grid-column:2/-1}
-.vbtn{grid-column:1/-1;justify-self:start;margin-top:6px;border:0;background:var(--chip);color:var(--ink);
-  font:600 13px/1 inherit;font-family:inherit;padding:8px 12px;border-radius:999px;cursor:pointer}
+.vbtn{grid-column:1/-1;justify-self:start;margin-top:6px;border:1px solid var(--accent);background:var(--card);color:var(--accent);
+  font:700 13px/1 inherit;font-family:inherit;padding:8px 12px;border-radius:999px;cursor:pointer}
+.vbtn.on{background:var(--accent);color:var(--accent-ink)}
+.vbtn[aria-expanded="true"]{background:var(--chip);color:var(--ink);border-color:var(--chip)}
 .vbtn:after{content:" \25BE"}.vbtn[aria-expanded="true"]:after{content:" \25B4"}
 .item.has-img .vbtn{grid-column:2/-1}
 .vgrid{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin-top:10px}
@@ -335,7 +337,19 @@ function paintAdd(b){
   b.classList.toggle('on', !!e);
   b.textContent = e ? `✓ ${e.qty} in list +` : (b.id === 'lbadd' ? '+ Add to list' : '+ Add');
 }
-function paintAll(){ document.querySelectorAll('.add').forEach(paintAdd); }
+// Products with several designs: the button opens the designs to pick from
+function inListFor(it){ return list.reduce((a, x) => { const f = lookup(x.key); return a + (f && f.it === it ? x.qty : 0); }, 0); }
+function vbtnLabel(it, open){
+  if (open) return 'Hide designs';
+  const n = inListFor(it);
+  return n ? `\u2713 ${n} in list \u00b7 add more designs` : `+ Add \u00b7 choose from ${it.v.length} designs${it.nNew ? ` (${it.nNew} new)` : ''}`;
+}
+function paintVbtn(b){
+  const it = items[+b.closest('.item').dataset.i], open = b.getAttribute('aria-expanded') === 'true';
+  b.textContent = vbtnLabel(it, open);
+  b.classList.toggle('on', !open && inListFor(it) > 0);
+}
+function paintAll(){ document.querySelectorAll('.add').forEach(paintAdd); document.querySelectorAll('.vbtn').forEach(paintVbtn); }
 function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 1600); }
 function addToList(key){
   const f = lookup(key); if (!f) return false;
@@ -424,7 +438,7 @@ function render(){
           </div>
           ${it.codes ? `<div class="codes">${esc(it.codes)}</div>` : ''}
           ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
-          ${it.v.length > 1 ? `<button class="vbtn" type="button" aria-expanded="false">See all ${it.v.length} designs${it.nNew ? ` (${it.nNew} new)` : ''}</button><div class="vgrid" hidden></div>` : ''}
+          ${it.v.length > 1 ? `<button class="vbtn" type="button" aria-expanded="false">${vbtnLabel(it, false)}</button><div class="vgrid" hidden></div>` : ''}
           ${it.v.length === 1 ? `<span class="addrow">${addBtn(items.indexOf(it), it.v[0].sku)}</span>` : ''}
         </div>`).join('')}
       </div>
@@ -475,7 +489,7 @@ function setOpen(el, open, list){
   if (open) renderGrid(el, list || it.v);
   el.querySelector('.vgrid').hidden = !open;
   btn.setAttribute('aria-expanded', open);
-  btn.textContent = open ? 'Hide designs' : `See all ${it.v.length} designs${it.nNew ? ` (${it.nNew} new)` : ''}`;
+  paintVbtn(btn);
 }
 
 function filter(){
