@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Canadian Wholesale Price List | Native Northwest</title>
+<meta name="description" content="Native Northwest 2026 Canadian Wholesale Price List: wholesale prices, order multiples and product codes.">
+<style>
+:root{
+  --bg:#f6f4f0; --card:#fff; --ink:#1d1b18; --muted:#6b655c; --line:#e4dfd6;
+  --accent:#9c2f1f; --accent-ink:#fff; --chip:#ece7de; --hl:#fff1b8;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#161412; --card:#211e1b; --ink:#f1ece4; --muted:#a8a097; --line:#36312b;
+    --accent:#e0745f; --accent-ink:#1a0f0c; --chip:#2c2824; --hl:#5a4a12; }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+header.top{padding:28px 0 18px}
+.brand{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:6px 0 10px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:10px;padding:11px 16px;
+  font:600 15px/1 inherit;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.btn svg{width:18px;height:18px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.search{position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:12px 40px 12px 40px;border-radius:12px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.search input:focus{border-color:var(--accent)}
+.search .ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;
+  color:var(--muted);font-size:22px;width:34px;height:34px;cursor:pointer;display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:0;background:var(--chip);color:var(--ink);padding:7px 12px;border-radius:999px;
+  font:500 13px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg)}
+
+section.cat{margin:22px 0 8px}
+section.cat h2{font-size:19px;margin:0 0 8px;display:flex;align-items:baseline;gap:8px}
+section.cat h2 small{font-size:13px;color:var(--muted);font-weight:500}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{padding:12px 14px;border-top:1px solid var(--line);display:grid;
+  grid-template-columns:1fr auto;gap:2px 12px}
+.item:first-child{border-top:0}
+.name{font-weight:600}
+.price{font-weight:700;font-size:17px;text-align:right;white-space:nowrap}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);font-size:13px}
+.meta b{color:var(--ink);font-weight:600}
+.codes{grid-column:1/-1;font:12.5px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color:var(--muted);word-break:break-word;margin-top:2px}
+.note{grid-column:1/-1;font-size:13px;color:var(--accent);font-weight:600}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 1px}
+.empty{text-align:center;color:var(--muted);padding:40px 0;display:none}
+
+.legend{color:var(--muted);font-size:13px;margin:28px 0;padding:14px;border:1px dashed var(--line);border-radius:12px}
+.legend p{margin:4px 0}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
+
+@media (min-width:720px){
+  .item{grid-template-columns:56px 1fr 150px 90px;align-items:start}
+  .pg{color:var(--muted);font-size:13px;padding-top:2px}
+  .meta .pgm{display:none}
+  .meta{grid-column:3;display:block}
+  .meta span{display:block}
+  .price{grid-column:4;grid-row:1}
+  .codes,.note{grid-column:2/4}
+}
+@media (max-width:719px){ .pg{display:none} }
+
+/* Printable / PDF version */
+@media print{
+  @page{size:letter;margin:12mm}
+  :root{--bg:#fff;--card:#fff;--ink:#000;--muted:#444;--line:#ccc;--accent:#9c2f1f}
+  body{font-size:10px}
+  .bar,.actions,.empty{display:none!important}
+  header.top{padding:0 0 6px}
+  h1{font-size:20px;margin:2px 0 4px}
+  .sub{margin:0 0 6px;font-size:10px}
+  section.cat{margin:10px 0 4px;display:block!important}
+  section.cat h2{font-size:13px;margin:0 0 3px;break-after:avoid}
+  .list{border-radius:0;border:0;border-top:1.5px solid #000}
+  .item{display:grid!important;grid-template-columns:50px 1fr 120px 56px;padding:4px 2px;
+    break-inside:avoid;gap:0 8px}
+  .pg{display:block!important;font-size:10px;padding:0;white-space:nowrap}
+  .meta .pgm{display:none}
+  .price{grid-column:4;grid-row:1;font-size:11px}
+  .meta{grid-column:3;display:block;font-size:9.5px}
+  .meta span{display:block}
+  .codes,.note{grid-column:2/4;font-size:9px}
+  .legend{font-size:9.5px;margin:12px 0;break-inside:avoid}
+  footer{padding:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Native Northwest</div>
+    <h1>2026 Canadian Wholesale Price List</h1>
+    <p class="sub">All prices in Canadian dollars (CAD). Page numbers refer to the printed catalogue.</p>
+    <div class="actions">
+      <a class="btn primary" href="price-list.pdf" download="2026 Canadian Wholesale Price List.pdf" id="dl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+        Download PDF</a>
+      <button class="btn ghost" type="button" onclick="window.print()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M8 14h8v7H8z"/></svg>
+        Print</button>
+    </div>
+  </header>
+</div>
+
+<div class="bar"><div class="wrap">
+  <div class="search">
+    <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Search product, code or page #" autocomplete="off" enterkeyhint="search" aria-label="Search the price list">
+    <button class="clr" id="clr" type="button" aria-label="Clear search">&times;</button>
+  </div>
+  <nav class="chips" id="chips" aria-label="Categories"></nav>
+</div></div>
+
+<main class="wrap">
+  <div id="cats"></div>
+  <p class="empty" id="empty">No products match your search.</p>
+  <div class="legend">
+    <p><b>Item multiples:</b> order in multiples of this quantity.</p>
+    <p><b>5% off case:</b> order a full case of this quantity for 5% off.</p>
+    <p><b>Product codes:</b> a range such as PMUG12-15 means PMUG12, PMUG13, PMUG14 and PMUG15.</p>
+  </div>
+  <footer>Native Northwest &middot; 2026 Canadian Wholesale Price List</footer>
+</main>
+
+<script>
+const DATA = [{"name": "Home & Kitchen", "items": [{"page": "38-39", "name": "Woven Blankets", "price": 34.0, "mult": "1", "case": "12", "codes": "BWV12-22, 23-24", "note": ""}, {"page": "40-41", "name": "Fleece Blankets", "price": 17.5, "mult": "1", "case": "12", "codes": "BF12-23", "note": ""}, {"page": "42", "name": "Premium Fleece Blankets", "price": 32.0, "mult": "1", "case": "10", "codes": "BPF12-17", "note": ""}, {"page": "43", "name": "Wool Blankets", "price": 60.0, "mult": "1", "case": "10", "codes": "BWHA, BWMC", "note": ""}, {"page": "43", "name": "Shower Curtains", "price": 20.0, "mult": "1", "case": "18", "codes": "SHOW12-14", "note": ""}, {"page": "44", "name": "Woven Placemats (Set of two)", "price": 8.0, "mult": "2", "case": "", "codes": "PLM12-15", "note": ""}, {"page": "44", "name": "Woven Napkins (Set of two)", "price": 7.0, "mult": "2", "case": "", "codes": "NAP12-15", "note": ""}, {"page": "44", "name": "Decorative Pillow Covers", "price": 8.0, "mult": "1", "case": "", "codes": "PIL12, 14", "note": ""}, {"page": "44", "name": "Northwest Runners", "price": 18.0, "mult": "1", "case": "", "codes": "TRGR, TRESW", "note": ""}]}, {"name": "Serveware", "items": [{"page": "45", "name": "Silver Plated Server - 11\" Eagle Whale", "price": 52.5, "mult": "1", "case": "", "codes": "SSEW", "note": ""}, {"page": "45", "name": "Silver Plated Server - 11\" Salmon", "price": 50.0, "mult": "1", "case": "", "codes": "SSWFB", "note": ""}, {"page": "45", "name": "Silver Plated Ladle - 12\" Raven", "price": 45.0, "mult": "1", "case": "", "codes": "SBRLB", "note": ""}, {"page": "45", "name": "Pewter Plated Server - 10.5\" Salmon Spirit", "price": 47.5, "mult": "1", "case": "", "codes": "PSHFS", "note": ""}, {"page": "45", "name": "Pewter Plated Pate Knife - 6\" Wild Salmon", "price": 10.0, "mult": "1", "case": "", "codes": "PSK2", "note": ""}, {"page": "45", "name": "Cheese Knives", "price": 3.75, "mult": "2", "case": "", "codes": "CK12-13", "note": ""}, {"page": "45", "name": "Appetizer Fork & Spoon Sets", "price": 4.0, "mult": "2", "case": "", "codes": "AFS12-13", "note": ""}, {"page": "46", "name": "Serving Boards", "price": 22.5, "mult": "1", "case": "", "codes": "AWGB12-15", "note": ""}, {"page": "46", "name": "Acacia Wood Serving Board", "price": 16.0, "mult": "1", "case": "", "codes": "AWSB2", "note": ""}, {"page": "47", "name": "Serving Plates", "price": 10.5, "mult": "1", "case": "", "codes": "SPLATE12-15", "note": ""}, {"page": "47", "name": "Rectangular Platter", "price": 8.0, "mult": "1", "case": "24", "codes": "PLATTER12-15", "note": ""}, {"page": "47", "name": "Appetizer Plates (set of 2)", "price": 8.5, "mult": "1", "case": "16", "codes": "APLATES12-15", "note": ""}, {"page": "48", "name": "Porcelain Art Mugs (12 oz)", "price": 8.0, "mult": "1", "case": "24", "codes": "PMUG12-15, 18-19 (also on pg.71)", "note": ""}, {"page": "49", "name": "Porcelain Art Plates", "price": 3.75, "mult": "2", "case": "36", "codes": "PLATE12-15, 18-19", "note": ""}, {"page": "49", "name": "Porcelain Art Dinner Plates (Set of two)", "price": 20.0, "mult": "2", "case": "", "codes": "DPLATES12-17", "note": ""}, {"page": "50", "name": "Porcelain Art Bowls - Small", "price": 5.0, "mult": "2", "case": "24", "codes": "BOWLS12-17", "note": ""}, {"page": "50", "name": "Porcelain Art Bowls - Medium", "price": 8.5, "mult": "1", "case": "24", "codes": "BOWLM12-17", "note": ""}, {"page": "51", "name": "Porcelain Art Bowls - Large", "price": 19.0, "mult": "1", "case": "8", "codes": "BOWLL12-17", "note": ""}, {"page": "51", "name": "Stainless Steel Salad Servers", "price": 11.5, "mult": "1", "case": "24", "codes": "SSS12-15", "note": ""}]}, {"name": "Bamboo Fibre Serveware", "items": [{"page": "52-53", "name": "Small Bowls (5.5\")", "price": 6.5, "mult": "4", "case": "", "codes": "BFBBCS, BFBGRS, BFBSWS, BFBLHS", "note": ""}, {"page": "52-53", "name": "Large Bowls (10\")", "price": 14.5, "mult": "1", "case": "", "codes": "BFBBC, BFBGR, BFBSW, BFBLH", "note": ""}, {"page": "52-53", "name": "Salad Servers (set of 2)", "price": 8.0, "mult": "4", "case": "", "codes": "BFSBC, BFSGR, BFSWS, BFSLH", "note": ""}, {"page": "52-53", "name": "Cups", "price": 4.5, "mult": "4", "case": "", "codes": "BFMBC, BFMGR, BFMSW, BFMLH", "note": ""}, {"page": "52-53", "name": "Coasters (set of 4)", "price": 8.0, "mult": "6", "case": "", "codes": "BFCBC, BFCGR, BFCSW, BFCLH", "note": ""}]}, {"name": "Kitchen", "items": [{"page": "54", "name": "Salt & Pepper Shaker Sets", "price": 6.5, "mult": "2", "case": "", "codes": "SP12-15, 16-27", "note": ""}, {"page": "55", "name": "Ceramic Trivets", "price": 5.5, "mult": "2", "case": "", "codes": "CTR12-26", "note": ""}, {"page": "56-58", "name": "Silicone Potholders", "price": 6.5, "mult": "1", "case": "", "codes": "KHS12-27", "note": ""}, {"page": "56-58", "name": "Silicone Oven Mitts", "price": 7.5, "mult": "1", "case": "", "codes": "KOS12-27", "note": ""}, {"page": "56-59", "name": "Woven Tea Towels", "price": 6.0, "mult": "1", "case": "", "codes": "KTBSE, KTGR1, KTESW2, KTDS1, KTDH, KTSO, KTWR, KTCBS, KTSH, KTIW", "note": ""}, {"page": "56-59", "name": "Printed Tea Towels", "price": 6.0, "mult": "1", "case": "", "codes": "KT101-103, 105, 107-108, 109-111, 201-204", "note": ""}, {"page": "59", "name": "Aprons", "price": 12.0, "mult": "1", "case": "", "codes": "APRON12-15", "note": ""}, {"page": "60", "name": "Ceramic Measuring Cup Sets", "price": 12.0, "mult": "1", "case": "12", "codes": "MC13-18", "note": ""}, {"page": "61", "name": "Large Spatulas", "price": 5.5, "mult": "2", "case": "", "codes": "SPAT12-14, 16, 18-19", "note": ""}, {"page": "61", "name": "Mini Spatulas", "price": 3.0, "mult": "4", "case": "", "codes": "SPATS12-14, 16, 18-19", "note": ""}, {"page": "62", "name": "Spoon Rests", "price": 6.0, "mult": "2", "case": "", "codes": "SREST12-17, 18-24", "note": ""}, {"page": "63", "name": "Trinket Dishes", "price": 5.0, "mult": "2", "case": "", "codes": "TDISH13, 17-18", "note": ""}, {"page": "63", "name": "Reusable Bowl Covers (Set of two)", "price": 7.5, "mult": "2", "case": "", "codes": "BCOVERS13", "note": ""}, {"page": "63", "name": "Reusable Produce Bags (Set of two)", "price": 7.0, "mult": "2", "case": "", "codes": "RPBAGS12-14", "note": ""}, {"page": "64-65", "name": "Eco Sponges", "price": 1.5, "mult": "6", "case": "", "codes": "ESPONGE 12-26, 27-33", "note": ""}, {"page": "66-67", "name": "Eco Cloths", "price": 3.0, "mult": "3", "case": "", "codes": "ECLOTH12-18, 24-26, 28-29, 31-41, 42-46", "note": ""}]}, {"name": "Drinkware", "items": [{"page": "69", "name": "Big Ceramic Mugs (20 oz)", "price": 8.0, "mult": "2", "case": "24", "codes": "BMUG12-17", "note": ""}, {"page": "70-71", "name": "Ceramic Mugs (16 oz)", "price": 7.0, "mult": "2", "case": "24", "codes": "CMUG12-13, 15–20, 22, 25-34, 35-39", "note": ""}, {"page": "72-73", "name": "Ceramic Espresso Mugs (3 oz - Sets of 2)", "price": 5.5, "mult": "4", "case": "48", "codes": "CESMUGS12-26, 27-31", "note": ""}, {"page": "74", "name": "Espresso Mugs (3 oz)", "price": 2.5, "mult": "6", "case": "", "codes": "ESMUG12-19, 21-22, 24-26", "note": ""}, {"page": "74", "name": "Matte Black Ceramic Mugs (14 oz)", "price": 6.5, "mult": "2", "case": "24", "codes": "BMGRR, BMESW, BMFHH, BMESO", "note": ""}, {"page": "75", "name": "Tea For One Sets", "price": 16.0, "mult": "1", "case": "12", "codes": "TFO13-16", "note": ""}, {"page": "75", "name": "Perfect Mugs (17 oz)", "price": 13.5, "mult": "1", "case": "12", "codes": "PFC12, 15-16, 18, 21-22, 41", "note": ""}, {"page": "76", "name": "Printed Glass Tumblers", "price": 6.5, "mult": "2", "case": "24", "codes": "PGT12-17", "note": ""}, {"page": "77", "name": "Double Walled Coloured Glass Mugs (11oz)", "price": 11.5, "mult": "1", "case": "24", "codes": "CGMUG12-15", "note": ""}, {"page": "77", "name": "Double Walled Glass Mugs (12 oz)", "price": 13.5, "mult": "1", "case": "8", "codes": "GMUG12-15", "note": ""}, {"page": "78", "name": "Eco Travel Mugs", "price": 7.5, "mult": "1", "case": "48", "codes": "ETM12-17", "note": ""}, {"page": "79", "name": "Stackable Travel Mugs", "price": 12.0, "mult": "1", "case": "30", "codes": "STM12-17", "note": ""}, {"page": "80-81", "name": "Art Travel Mugs", "price": 14.0, "mult": "1", "case": "20", "codes": "TMA12-17, 18-24", "note": ""}, {"page": "82", "name": "Cork Base Travel Mugs with Handle (16oz)", "price": 15.0, "mult": "1", "case": "20", "codes": "TMCBH12-17", "note": ""}, {"page": "82-83", "name": "Cork Base Travel Mugs (12 oz)", "price": 13.0, "mult": "1", "case": "20", "codes": "TMCB22-30", "note": ""}, {"page": "83", "name": "Cork Base Travel Mugs (20 oz)", "price": 15.0, "mult": "1", "case": "20", "codes": "TMCB62-70", "note": ""}, {"page": "84", "name": "Easy-Carry Insulated Tumblers (30 oz)", "price": 20.0, "mult": "1", "case": "30", "codes": "ECT12-15, 42-44", "note": ""}, {"page": "85", "name": "Insulated Tumblers with Straw (32oz)", "price": 18.0, "mult": "1", "case": "20", "codes": "TWS32-35", "note": ""}, {"page": "85", "name": "Insulated Tumblers with Straw (40oz)", "price": 21.0, "mult": "1", "case": "20", "codes": "TWS12-15", "note": ""}, {"page": "86", "name": "Wide Mouth Insulated Bottles (21 oz)", "price": 15.0, "mult": "1", "case": "20", "codes": "WBOT12-16", "note": ""}, {"page": "86", "name": "Wide Mouth Insulated Bottles (32 oz)", "price": 18.0, "mult": "1", "case": "20", "codes": "WBOT42-46", "note": ""}, {"page": "87", "name": "Insulated Tumblers with Strainer (17 oz)", "price": 12.5, "mult": "1", "case": "20", "codes": "TBHR, TBAS, TBDH, TBAW", "note": ""}, {"page": "87", "name": "Water Bottles (25 oz)", "price": 10.0, "mult": "1", "case": "24", "codes": "WBS22-25, 28", "note": ""}]}, {"name": "Apparel", "items": [{"page": "89", "name": "Pullover Hoodies (S-XL)", "price": 32.0, "mult": "1", "case": "", "codes": "HSWR, HSPWI, HSAMB", "note": ""}, {"page": "89", "name": "Pullover Hoodies (XXL)", "price": 34.0, "mult": "1", "case": "", "codes": "HSWR, HSPWI, HSAMB", "note": ""}, {"page": "89", "name": "Adult Zippered Hoodies (S-XL)", "price": 32.0, "mult": "1", "case": "", "codes": "HSEO, HSWO, HSHSB", "note": ""}, {"page": "89", "name": "Adult Zippered Hoodies (XXL)", "price": 34.0, "mult": "1", "case": "", "codes": "HSEO, HSWO, HSHSB", "note": ""}, {"page": "90", "name": "Every Child Matters T-Shirts (S-XXXL*)", "price": 12.5, "mult": "1", "case": "", "codes": "ORANGESR (XXXL is $16.00)", "note": ""}, {"page": "90-91", "name": "Adult T-Shirts - Unisex (S-XL)", "price": 11.5, "mult": "1", "case": "", "codes": "TSSEO, TSBTO, TSJW, TTSFC, TSHS, TSTHW, TSWO, TCBSE, TSDR, TPWSS, TSAST, TSWSS, TSSAB, TSWRM, TSAOS, TSASAC, TSSWE, TSBES, TSGPR, TSALK, TSWIC, TSBM, TSBCER, TSALT, TSBKW, TSAMB", "note": "5% off on orders of 144+assorted shirts"}, {"page": "90-91", "name": "Adult T-Shirts - Unisex (XXL)", "price": 13.0, "mult": "1", "case": "", "codes": "TSSEO, TSBTO, TSJW, TTSFC, TSHS, TSTHW, TSWO, TCBSE, TSDR, TPWSS, TSAST, TSWSS, TSSAB, TSWRM, TSAOS, TSASAC, TSBCER, TSALT, TSBKW, TSAMB, TSALK, TSBES, TSBM, TSGPR, TSSWE, TSWIC", "note": "5% off on orders of 144+assorted shirts"}, {"page": "90-91", "name": "Adult T-Shirts - Unisex (XXXL)", "price": 16.5, "mult": "1", "case": "", "codes": "TSSEO, TSJW, TTSFC, TSHS, TSTHW, TPWSS, TSAST", "note": "5% off on orders of 144+ assorted"}, {"page": "90", "name": "Long Sleeve Shirts (S-XL)", "price": 15.0, "mult": "1", "case": "", "codes": "TSLWR, TSLBKW, TSLBCR", "note": ""}, {"page": "90", "name": "Long Sleeve Shirts (XXL)", "price": 16.0, "mult": "1", "case": "", "codes": "TSLWR, TSLBKW, TSLBCR", "note": ""}, {"page": "90", "name": "Long Sleeve Shirts (XXXL)", "price": 18.0, "mult": "1", "case": "", "codes": "TSLWR, TSLBCR", "note": ""}, {"page": "92", "name": "Women's T-Shirts (S-XL)", "price": 12.5, "mult": "1", "case": "", "codes": "TSMH, TPWI, TSDH, TSWSO, TSWAO, TSWAH", "note": "5% off on orders of 144+ assorted shirts"}, {"page": "92", "name": "Women's T-Shirts (XXL)", "price": 13.5, "mult": "1", "case": "", "codes": "TSDH, TPWI, TSMH, TSWSO, TSWAO, TSWAH", "note": "5% off on orders of 144+ assorted shirts"}, {"page": "93", "name": "Youth T-Shirts (YXS-YL)", "price": 9.5, "mult": "1", "case": "", "codes": "TSHSY, TSHWY, TSDHY, TSDWY", "note": ""}, {"page": "93", "name": "Every Child Matters Youth T-Shirts (YXS-YL)", "price": 12.5, "mult": "1", "case": "", "codes": "ORANGESRY", "note": ""}, {"page": "93", "name": "Kids Socks (S, L)", "price": 6.0, "mult": "2", "case": "", "codes": "SOCK100-102, 107-108", "note": ""}, {"page": "94-95", "name": "Art Socks (S, L)", "price": 8.0, "mult": "1", "case": "", "codes": "SOCK22-26, 29-32, 35-44, 45-48", "note": ""}, {"page": "96", "name": "Northwest Slip Ons (6-10)", "price": 17.5, "mult": "1", "case": "", "codes": "NWS12-13", "note": ""}, {"page": "96", "name": "Baby Shoes", "price": 13.0, "mult": "1", "case": "", "codes": "BBKD, BBLB, BBLW", "note": ""}, {"page": "97", "name": "Baby Booties (S, M, L)", "price": 9.0, "mult": "2", "case": "", "codes": "BOO12-16", "note": ""}, {"page": "98", "name": "Baby Blankets", "price": 13.5, "mult": "1", "case": "", "codes": "BBK101-106", "note": ""}, {"page": "99", "name": "Baby Blanket & Milestone Sets", "price": 15.0, "mult": "1", "case": "", "codes": "BBK12-14", "note": ""}, {"page": "100-101", "name": "Adult Sunglasses (with pouch)", "price": 11.0, "mult": "1", "case": "", "codes": "SUNM12-14, SUNO12-14, SUNC4-5, SUNOV12-13, SUNS12-13, SUNR12-13", "note": ""}, {"page": "100-101", "name": "Adult Sunglasses (with pouch)", "price": 9.0, "mult": "1", "case": "", "codes": "SUNG2-7, SUNW2-3, SUN2-5, SUN7-8", "note": ""}, {"page": "101", "name": "Reading Glasses (soft case) 1.50, 2.00, 2.50", "price": 11.0, "mult": "1", "case": "", "codes": "RGAR, RGMW, RGSF, RGCT", "note": ""}, {"page": "102", "name": "Multifunctional Headwear", "price": 7.5, "mult": "2", "case": "", "codes": "MH12-15, 18-24", "note": ""}, {"page": "103", "name": "Headbands", "price": 8.0, "mult": "2", "case": "", "codes": "HBDF2-4, HBWH2-4, HBAR2-4, HBWW2-4, HBST2-4, HBWP2-4", "note": ""}, {"page": "103", "name": "Hair Scrunchies", "price": 2.0, "mult": "3", "case": "", "codes": "SCRUN30-31", "note": ""}, {"page": "104", "name": "Umbrellas", "price": 30.0, "mult": "1", "case": "", "codes": "UM12-14, 42", "note": ""}, {"page": "105", "name": "AdjustableCaps - Water-Repellent", "price": 10.5, "mult": "1", "case": "", "codes": "WACAP12-17", "note": ""}, {"page": "105", "name": "Adjustable Cap - Printed Artwork", "price": 10.5, "mult": "1", "case": "", "codes": "ACAP12-14, 16-18", "note": ""}, {"page": "105", "name": "Adjustable Caps - Embroidered Artwork", "price": 9.0, "mult": "1", "case": "", "codes": "ECJO, ECAWE, ECHGH, ECWSS, ECWI", "note": ""}, {"page": "106-107", "name": "Snapback Caps", "price": 13.5, "mult": "1", "case": "", "codes": "CSB3, 5-10, 13-14, 18, 21, 23-28", "note": ""}, {"page": "107", "name": "Bucket Hats", "price": 13.5, "mult": "1", "case": "", "codes": "BKH12-13, 14", "note": ""}, {"page": "108", "name": "Toques/Ski Hats", "price": 7.5, "mult": "1", "case": "", "codes": "TQHS, TQJG2, TQET, TQWO, TQJO, TQSF, TQWE, TQHM, TQHR, TQ12-15, TQ16-17", "note": ""}]}, {"name": "Fashion & Accessories", "items": [{"page": "110-111", "name": "Shawls", "price": 17.0, "mult": "1", "case": "", "codes": "SHAWLS3-4, SHAWLD43, SHAWL12-17, 18-20", "note": ""}, {"page": "112", "name": "Faux Fur Collar Capes", "price": 35.0, "mult": "1", "case": "", "codes": "CCAPE12-13", "note": ""}, {"page": "112", "name": "Hooded Fashion Wraps", "price": 35.0, "mult": "1", "case": "", "codes": "HWRAP12-14, 41", "note": ""}, {"page": "113", "name": "Reversible Fashion Capes", "price": 37.5, "mult": "1", "case": "", "codes": "CAPE12-16", "note": ""}, {"page": "114", "name": "Sheer Fashion Wraps", "price": 17.5, "mult": "1", "case": "", "codes": "SWRAP9-12, 15-17, 19, 20-21", "note": ""}, {"page": "114", "name": "Chiffon Blouses (M-XXXL)", "price": 24.0, "mult": "1", "case": "", "codes": "BLOUSE12, 15", "note": ""}, {"page": "115", "name": "Signature Scarves", "price": 13.0, "mult": "2", "case": "", "codes": "SIGSCARF12-19", "note": ""}, {"page": "116-117", "name": "Eco Scarves", "price": 13.0, "mult": "2", "case": "", "codes": "ESCARF12-16, 18-19, 21-22, 24-31, 32-34", "note": ""}, {"page": "118", "name": "Bamboo Circle Scarves", "price": 10.5, "mult": "2", "case": "", "codes": "BCSCARF5, 13, 17, 24-25, 27", "note": ""}, {"page": "118", "name": "Brushed Silk Scarves (black gift box)", "price": 27.5, "mult": "1", "case": "", "codes": "SSCARF12-15", "note": ""}, {"page": "119", "name": "Woven Ties (gift box)", "price": 19.0, "mult": "1", "case": "", "codes": "TIE51-52, 54-57, 59-61", "note": ""}, {"page": "120", "name": "Leather Embossed Wallets", "price": 18.0, "mult": "1", "case": "", "codes": "LEW12-17", "note": ""}, {"page": "121", "name": "Crosshatch Wallets", "price": 15.0, "mult": "1", "case": "", "codes": "CHW12-17", "note": ""}, {"page": "122", "name": "Smartphone Crossbody Bags", "price": 19.5, "mult": "1", "case": "", "codes": "SPB12-19", "note": ""}, {"page": "123", "name": "Zippered Card Wallets", "price": 6.5, "mult": "2", "case": "", "codes": "CARD12-27, 28", "note": ""}, {"page": "124", "name": "Sling Packs", "price": 21.0, "mult": "1", "case": "", "codes": "SLING12-15, 16-17", "note": ""}, {"page": "125", "name": "Card Holders", "price": 6.5, "mult": "2", "case": "", "codes": "CH12-17", "note": ""}, {"page": "125", "name": "Card Wallets", "price": 5.0, "mult": "2", "case": "", "codes": "ID21-22, 25-26", "note": ""}, {"page": "126", "name": "Everyday Canvas Totes", "price": 6.5, "mult": "2", "case": "", "codes": "TOTE12, 14, 15, 18, 32-36", "note": ""}, {"page": "127", "name": "Tote Bags", "price": 12.5, "mult": "1", "case": "", "codes": "WTBAG12-14", "note": ""}, {"page": "127", "name": "Insulated Bags", "price": 6.0, "mult": "2", "case": "", "codes": "WLBAG12-14", "note": ""}, {"page": "127", "name": "Crossbody Zipper Pouches", "price": 5.0, "mult": "3", "case": "", "codes": "WZPL13-14", "note": ""}, {"page": "127", "name": "Cotton Eco Totes", "price": 3.5, "mult": "3", "case": "", "codes": "CET14, 17", "note": ""}, {"page": "127", "name": "Backpacks", "price": 18.5, "mult": "1", "case": "", "codes": "WBP12-14", "note": ""}, {"page": "128-129", "name": "Large Eco Bags (Recycled Plastic)", "price": 4.0, "mult": "6", "case": "120", "codes": "EBAG301-303, 305, 307-314, 315-317", "note": ""}, {"page": "129", "name": "Small Eco Bags (Recycled Plastic)", "price": 3.5, "mult": "6", "case": "120", "codes": "EBAG201-203, 205-212, 213-215", "note": ""}, {"page": "130-131", "name": "Foldable Shopping Bags", "price": 6.0, "mult": "3", "case": "", "codes": "FBAG13, 16-22, 23-25, 62-67", "note": ""}, {"page": "132", "name": "Packable Totes", "price": 14.5, "mult": "1", "case": "", "codes": "PACKT12-17, 18-19", "note": ""}, {"page": "133", "name": "Handy Pouches", "price": 7.0, "mult": "2", "case": "", "codes": "HP12-19, 20-21", "note": ""}, {"page": "134", "name": "Coin Purses", "price": 3.5, "mult": "3", "case": "", "codes": "CP12-27, 28-31", "note": ""}, {"page": "135", "name": "Coin Purses", "price": 2.5, "mult": "3", "case": "", "codes": "COP11-12, 14-15, 19-21, 26, 28, 30", "note": ""}, {"page": "136", "name": "Luggage Tags", "price": 3.0, "mult": "3", "case": "", "codes": "LUGT12-27, 28-31", "note": ""}, {"page": "137", "name": "Passport Holders", "price": 8.0, "mult": "2", "case": "", "codes": "PASS12-19, 20-22", "note": ""}, {"page": "138", "name": "Healing Necklaces", "price": 4.5, "mult": "3", "case": "", "codes": "HN12-21", "note": ""}, {"page": "139", "name": "Healing Bracelets (S,L)", "price": 8.5, "mult": "2", "case": "", "codes": "SBWN12-17, 19-20, 22-25", "note": ""}, {"page": "140", "name": "Inspirational Wristbands 0.5\" (S-M)", "price": 2.5, "mult": "3", "case": "", "codes": "INW12-18", "note": ""}, {"page": "140", "name": "Inspirational Wristbands 1\" (M-L)", "price": 3.0, "mult": "3", "case": "", "codes": "INW42-44, 47-48", "note": ""}, {"page": "141", "name": "Copper Plated Bracelets", "price": 14.0, "mult": "1", "case": "", "codes": "CBR3-7, 9-10", "note": ""}, {"page": "141", "name": "Silver Brushed Copper Bracelets", "price": 14.0, "mult": "1", "case": "", "codes": "ABR2-3, 7-12", "note": ""}]}, {"name": "Gifts & Stationery", "items": [{"page": "143", "name": "Pocket Spirit Pouch", "price": 2.5, "mult": "6", "case": "", "codes": "PSP65", "note": ""}, {"page": "143", "name": "Pocket Spirits", "price": 1.5, "mult": "6", "case": "", "codes": "PS2-6, 8-17, 19, 21, 23-29", "note": ""}, {"page": "144", "name": "Organza Bag for Spirit Stones", "price": 0.5, "mult": "12", "case": "", "codes": "SSBAG", "note": ""}, {"page": "145", "name": "Spirit Stones", "price": 3.25, "mult": "3", "case": "", "codes": "SS12-23", "note": ""}, {"page": "146", "name": "Spirit Pouch", "price": 2.0, "mult": "6", "case": "", "codes": "SPWS", "note": ""}, {"page": "146-147", "name": "Totem Spirits", "price": 1.5, "mult": "3", "case": "", "codes": "TOT2-25", "note": ""}, {"page": "148", "name": "Ceramic Coasters (Set of 2)", "price": 4.0, "mult": "2", "case": "", "codes": "CCO12-35", "note": ""}, {"page": "149", "name": "Blanket Coasters (Set of two)", "price": 4.5, "mult": "2", "case": "", "codes": "BLC12-21", "note": ""}, {"page": "150-151", "name": "Cork-Backed Coasters", "price": 1.25, "mult": "6", "case": "", "codes": "CBC12-13, 15-22, 24-30, 32-40", "note": ""}, {"page": "151", "name": "Northwest Coasters Sets", "price": 7.0, "mult": "4", "case": "48", "codes": "C201, 202", "note": ""}, {"page": "152", "name": "Small Pill Cases", "price": 6.0, "mult": "2", "case": "", "codes": "PCASE12-17, 19, 21-22", "note": ""}, {"page": "152", "name": "Large Pill Cases", "price": 8.5, "mult": "2", "case": "", "codes": "PCASE42-43", "note": ""}, {"page": "153", "name": "Cribbage Boards", "price": 16.0, "mult": "1", "case": "", "codes": "CRIBB12, 15-18", "note": ""}, {"page": "154-155", "name": "Playing Cards (Single Deck w/ Tin box)", "price": 4.0, "mult": "6", "case": "60", "codes": "PLC20-26, 27-29", "note": ""}, {"page": "155", "name": "Playing Cards (Double Deck)", "price": 7.0, "mult": "1", "case": "50", "codes": "PLC12", "note": ""}, {"page": "156", "name": "Jigsaw Puzzles", "price": 11.0, "mult": "1", "case": "8", "codes": "PUZZ12-15, 17-19", "note": ""}, {"page": "157", "name": "Acrylic Pins", "price": 3.5, "mult": "3", "case": "", "codes": "APIN12-34", "note": ""}, {"page": "158-159", "name": "Enamel Pins", "price": 3.5, "mult": "3", "case": "", "codes": "EP11-13, 15-19, 22, 24, 28-33, 35, 37, 39-46", "note": ""}, {"page": "160", "name": "Enamel Keychains", "price": 4.5, "mult": "3", "case": "", "codes": "EKEY12-31", "note": ""}, {"page": "161", "name": "Keychains", "price": 3.0, "mult": "6", "case": "", "codes": "KEY3, 7, 19, 32, 37, 39-40, 42, 44-55", "note": ""}, {"page": "162", "name": "Lenticular Keychains", "price": 3.25, "mult": "3", "case": "", "codes": "LKEY12-27", "note": ""}, {"page": "163", "name": "3D Lenticular Magnets", "price": 2.0, "mult": "6", "case": "", "codes": "LMAG12-27", "note": ""}, {"page": "164-165", "name": "Embossed Metal Magnets", "price": 2.5, "mult": "6", "case": "", "codes": "MAG12-22, 25, 27-51", "note": ""}, {"page": "166-167", "name": "3D Magnets", "price": 3.75, "mult": "3", "case": "", "codes": "M307, 314, 330, 332, 343, 356-357, 365, 369, 372-383, 384-389, 390-399", "note": ""}, {"page": "168", "name": "Ceramic Ornaments", "price": 3.5, "mult": "3", "case": "", "codes": "CON12-32", "note": ""}, {"page": "169", "name": "Wood Ornaments", "price": 3.0, "mult": "3", "case": "", "codes": "WO12, 14, 16-18, 20, 22-25, 28, 30-32, 34", "note": ""}, {"page": "170", "name": "Holographic Stickers", "price": 2.75, "mult": "6", "case": "", "codes": "STH12-31", "note": ""}, {"page": "171", "name": "Wood Stickers", "price": 3.25, "mult": "6", "case": "", "codes": "STW12-17, 19-20, 22-27, 29, 30-32", "note": ""}, {"page": "172-173", "name": "Vinyl Stickers", "price": 2.25, "mult": "6", "case": "", "codes": "ST2, 6-10, 12, 14, 19-20, 27-29, 31-32, 37-40, 44-45, 47-54, 55-63, ECMS100 ($30.00)* multiple of 1", "note": ""}, {"page": "174-175", "name": "Premium Decals", "price": 2.75, "mult": "6", "case": "", "codes": "D203, 209-211, 216, 219-220, 222-223, 226-227, 231- 235, 237-245, 246-247, 248-253", "note": ""}, {"page": "176", "name": "Small Iron-On Embroidered Patches", "price": 3.0, "mult": "6", "case": "", "codes": "EMB3, 10-13, 21, 23, 25-26, 29-30, 35-37", "note": ""}, {"page": "176", "name": "Large Iron-On Embroidered Patch", "price": 4.0, "mult": "6", "case": "", "codes": "EMB69", "note": ""}, {"page": "177", "name": "Temporary Tattoos", "price": 1.25, "mult": "6", "case": "", "codes": "TAAF, TAHH, TAMF, TAMR, TAWW, TA4, 32, 36, 55, 66, 73-74, 80, 120-121, 123, 135, 138-141, 143-146", "note": ""}, {"page": "178-179", "name": "Postcards", "price": 0.5, "mult": "12", "case": "", "codes": "PCBH1, PC16, 27, 45, 61, 95, 101, 105-106, 110, 117, 122, 124, 128, 131-133, 136, 140, 142, 144-149, 154, 156, 160-164, 166, 169-172, 174-175, 178-179, 181-183, 184-189", "note": ""}, {"page": "180-181", "name": "Blank Cards", "price": 2.5, "mult": "6", "case": "", "codes": "BH01, CPW02, FC24, 35, 45, 50, 58, 60, 82-87, 89-90, 92-106, 108-115, 116-127", "note": ""}, {"page": "182", "name": "3D Lenticular Art Cards", "price": 1.75, "mult": "6", "case": "", "codes": "LAC12-30", "note": ""}, {"page": "183", "name": "3D Lenticular Bookmarks", "price": 1.5, "mult": "6", "case": "", "codes": "LBM12-27", "note": ""}, {"page": "183", "name": "Bookmarks", "price": 0.5, "mult": "12", "case": "", "codes": "B35, 68, 71, 100-101, 103-104, 107, 109, 111, 114, 116, 118, 119, 121, 123", "note": ""}, {"page": "184", "name": "Notepads", "price": 2.5, "mult": "6", "case": "", "codes": "NPAD12-26", "note": ""}, {"page": "185", "name": "Notebooks", "price": 2.5, "mult": "6", "case": "", "codes": "NOTE35, 40, 47-49, 51-54, 58-59, 62-63, 64-66, 67-76", "note": ""}, {"page": "186-187", "name": "Journals", "price": 6.5, "mult": "1", "case": "40", "codes": "JRL3-6, 9-10, 12-14, 16-20, 21-25, 26-35, 41", "note": ""}, {"page": "188", "name": "Premium Ballpoint Pens", "price": 4.5, "mult": "6", "case": "", "codes": "PBP12-17", "note": ""}, {"page": "189", "name": "Pens", "price": 2.5, "mult": "6", "case": "", "codes": "PENSR, PENWE, PENPWH, PENJT, PENSO, PENCT", "note": ""}, {"page": "189", "name": "Lanyards", "price": 2.5, "mult": "10", "case": "", "codes": "LAN2-6", "note": "15% off if ordering over 100 units"}, {"page": "190", "name": "Gel Pens", "price": 4.5, "mult": "6", "case": "", "codes": "GPEN12", "note": ""}, {"page": "190", "name": "Highlighters", "price": 4.5, "mult": "6", "case": "", "codes": "HLIGHT12", "note": ""}, {"page": "191", "name": "Felt Markers (Acrylic, Metallic)", "price": 8.0, "mult": "2", "case": "", "codes": "MARK12, MARK22", "note": ""}, {"page": "192", "name": "HB Pencils", "price": 2.5, "mult": "6", "case": "96", "codes": "HBPEN12", "note": ""}, {"page": "192", "name": "Coloured Pencils (Neon, Duo, Metallic)", "price": 6.5, "mult": "6", "case": "48", "codes": "CPEN11, CPEN21, CPEN31", "note": ""}, {"page": "192", "name": "Rainbow Coloured Pencils", "price": 5.0, "mult": "6", "case": "48", "codes": "CPEN41", "note": ""}]}, {"name": "Educational Resources", "items": [{"page": "194", "name": "Colouring Journals", "price": 4.5, "mult": "1", "case": "", "codes": "CCLR72-77", "note": ""}, {"page": "195", "name": "Colouring Books", "price": 4.0, "mult": "1", "case": "", "codes": "CCLR2-6, CCLAB", "note": ""}, {"page": "196-200", "name": "Board Books", "price": 6.0, "mult": "1", "case": "", "codes": "CBB2-11, 13, 15-23, 24", "note": ""}, {"page": "201", "name": "Hard Cover Books", "price": 9.5, "mult": "1", "case": "", "codes": "CHB2-5", "note": ""}, {"page": "201", "name": "Salish Sea Animal Flash Cards", "price": 10.0, "mult": "1", "case": "20", "codes": "FCARD2", "note": ""}, {"page": "202", "name": "Magnetic Animals", "price": 5.5, "mult": "3", "case": "", "codes": "MA101-103", "note": ""}, {"page": "203", "name": "Wooden Tile Puzzles", "price": 4.5, "mult": "3", "case": "", "codes": "WTP101, 103", "note": ""}, {"page": "203", "name": "Match-up Puzzles", "price": 9.5, "mult": "1", "case": "", "codes": "MUP101", "note": ""}, {"page": "203", "name": "Learning Shapes", "price": 15.0, "mult": "1", "case": "24", "codes": "WPB2", "note": ""}, {"page": "203", "name": "Matching Game", "price": 12.5, "mult": "1", "case": "20", "codes": "CLG2", "note": ""}, {"page": "203", "name": "Stacking Animal Bead Mazes", "price": 7.5, "mult": "1", "case": "", "codes": "SABM101-102", "note": ""}, {"page": "204", "name": "Multi-Game Wood Block Sets", "price": 15.0, "mult": "1", "case": "8", "codes": "MG101, MG102", "note": ""}, {"page": "205", "name": "Stacking Blocks Balancing Games", "price": 15.0, "mult": "1", "case": "12", "codes": "BALG101-102, 103", "note": ""}, {"page": "206-207", "name": "Puppets", "price": 14.0, "mult": "1", "case": "", "codes": "PUP2-4, 6-8, 11-15, 17, 19, 21-23 (Sasquatch PUP18 is $15.00)", "note": ""}, {"page": "208", "name": "Plush", "price": 9.0, "mult": "1", "case": "", "codes": "NBPW, NBBC, NBDH, NBJH (Bear NBRB2 is $14.00), NBDB, NBDYH", "note": ""}, {"page": "208", "name": "Bath Toys", "price": 2.5, "mult": "3", "case": "", "codes": "BATH3-9, 11-13", "note": ""}, {"page": "208", "name": "Large Bath Toys", "price": 3.75, "mult": "2", "case": "", "codes": "BATH62-63", "note": ""}]}];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money = v => v == null ? '' : '$' + v.toFixed(2);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+
+// Expand "PMUG12-15, 18-19" into [{p:'PMUG',a:12,b:15},{p:'PMUG',a:18,b:19}] so code searches hit ranges
+function parseCodes(str){
+  const out = []; let prefix = '';
+  for (const part of str.split(/[,;]/)){
+    const m = part.trim().toUpperCase().match(/^([A-Z]+)?\s*(\d+)?(?:\s*[-–]\s*(\d+))?/);
+    if (!m) continue;
+    if (m[1]) prefix = m[1];
+    if (m[2]) out.push({p: prefix, a: +m[2], b: m[3] ? +m[3] : +m[2]});
+    else if (m[1]) out.push({p: prefix, a: null, b: null});
+  }
+  return out;
+}
+
+const items = [];
+DATA.forEach((c, ci) => c.items.forEach(it => {
+  it.ci = ci;
+  it.ranges = parseCodes(it.codes);
+  it.hay = (it.name + ' ' + it.codes + ' ' + it.note + ' ' + c.name).toLowerCase();
+  items.push(it);
+}));
+
+function render(){
+  $('#chips').innerHTML = '<button class="chip on" data-c="">All</button>' +
+    DATA.map(c => `<button class="chip" data-c="${slug(c.name)}">${esc(c.name)}</button>`).join('');
+  $('#cats').innerHTML = DATA.map(c => `
+    <section class="cat" id="${slug(c.name)}">
+      <h2>${esc(c.name)} <small></small></h2>
+      <div class="list">${c.items.map((it, i) => `
+        <div class="item" data-i="${items.indexOf(it)}">
+          <div class="pg">${it.page ? 'p. ' + esc(it.page) : ''}</div>
+          <div class="name">${esc(it.name)}</div>
+          <div class="price">${money(it.price)}</div>
+          <div class="meta">
+            ${it.page ? `<span class="pgm">Page <b>${esc(it.page)}</b></span>` : ''}
+            ${it.mult ? `<span>Multiples of <b>${esc(it.mult)}</b></span>` : ''}
+            ${it.case ? `<span>5% off case of <b>${esc(it.case)}</b></span>` : ''}
+          </div>
+          ${it.codes ? `<div class="codes">${esc(it.codes)}</div>` : ''}
+          ${it.note ? `<div class="note">${esc(it.note)}</div>` : ''}
+        </div>`).join('')}
+      </div>
+    </section>`).join('');
+}
+
+function matches(it, q, code){
+  if (!q) return true;
+  if (it.hay.includes(q)) return true;
+  if (it.page && String(it.page).split('-').length === 2){
+    const [a, b] = String(it.page).split('-').map(Number);
+    if (/^\d+$/.test(q) && +q >= a && +q <= b) return true;
+  } else if (String(it.page) === q) return true;
+  if (code){
+    return it.ranges.some(r => r.p === code.p && (code.n == null || (r.a != null && code.n >= r.a && code.n <= r.b)));
+  }
+  return false;
+}
+
+function highlight(el, q){
+  for (const node of el.querySelectorAll('.name, .codes')){
+    const txt = node.textContent;
+    if (!q){ node.innerHTML = esc(txt); continue; }
+    const i = txt.toLowerCase().indexOf(q);
+    node.innerHTML = i < 0 ? esc(txt) : esc(txt.slice(0, i)) + '<mark>' + esc(txt.slice(i, i + q.length)) + '</mark>' + esc(txt.slice(i + q.length));
+  }
+}
+
+function filter(){
+  const raw = $('#q').value.trim();
+  const q = raw.toLowerCase();
+  $('#clr').style.display = raw ? 'block' : 'none';
+  const cm = raw.toUpperCase().replace(/\s+/g, '').match(/^([A-Z]{2,})(\d+)?$/);
+  const code = cm ? {p: cm[1], n: cm[2] ? +cm[2] : null} : null;
+  let total = 0;
+  document.querySelectorAll('section.cat').forEach((sec, ci) => {
+    let n = 0;
+    sec.querySelectorAll('.item').forEach(el => {
+      const ok = matches(items[+el.dataset.i], q, code);
+      el.style.display = ok ? '' : 'none';
+      if (ok){ n++; highlight(el, q); }
+    });
+    sec.style.display = n ? '' : 'none';
+    sec.querySelector('h2 small').textContent = q ? n + (n === 1 ? ' match' : ' matches') : '';
+    total += n;
+  });
+  $('#empty').style.display = total ? 'none' : 'block';
+}
+
+render();
+$('#q').addEventListener('input', filter);
+$('#clr').addEventListener('click', () => { $('#q').value = ''; filter(); $('#q').focus(); });
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+  if (!b.dataset.c){ window.scrollTo({top: 0, behavior: 'smooth'}); return; }
+  if ($('#q').value){ $('#q').value = ''; filter(); }
+  document.getElementById(b.dataset.c).scrollIntoView({behavior: 'smooth'});
+});
+// Opened as a local file there is no PDF next to it, so fall back to the print dialog
+if (location.protocol === 'file:') $('#dl').addEventListener('click', e => { e.preventDefault(); window.print(); });
+</script>
+</body>
+</html>
