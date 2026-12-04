@@ -242,7 +242,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
   <div id="cats"></div>
   <p class="empty" id="empty">No products match your search.</p>
   <div class="legend">
-    <p><b>Item multiples:</b> order in multiples of this quantity.</p>
+    <p><b>Pack of:</b> how the item is packed. You can order single units.</p>
     <p><b>5% off case:</b> order a full case of this quantity for 5% off.</p>
     <p><b>Product codes:</b> a range such as PMUG12-15 means PMUG12, PMUG13, PMUG14 and PMUG15.</p>
   </div>
@@ -324,7 +324,7 @@ const LKEY = 'nnw-staff-list-v1';
 let list = [];   // [{key: '<item index>|<SKU>', qty}]
 try { list = JSON.parse(localStorage.getItem(LKEY) || '[]').filter(x => x && x.key && x.qty > 0); } catch(e) { list = []; }
 function saveList(){ try { localStorage.setItem(LKEY, JSON.stringify(list)); } catch(e) {} }
-const mult = it => Math.max(1, parseInt(it.mult, 10) || 1);
+const mult = it => 1; // employees order single units; it.mult is shown as pack size only
 function lookup(key){
   const [i, sku] = key.split('|');
   if (i === 'free'){
@@ -457,7 +457,7 @@ function render(){
           <div class="price">${money(it.price)}</div>
           <div class="meta">
             ${it.page ? `<span class="pgm">Page <b>${esc(it.page)}</b></span>` : ''}
-            ${it.mult ? `<span>Multiples of <b>${esc(it.mult)}</b></span>` : ''}
+            ${it.mult ? `<span>Pack of <b>${esc(it.mult)}</b></span>` : ''}
             ${it.case ? `<span>5% off case of <b>${esc(it.case)}</b></span>` : ''}
           </div>
           ${it.codes ? `<div class="codes">${esc(it.codes)}</div>` : ''}
