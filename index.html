@@ -127,6 +127,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:10px 0 40px}
 .add,.sub,.step button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
 .step button.del{width:auto;height:32px;border-radius:999px;padding:0 12px;margin-left:6px;font-size:13px;font-weight:600;color:var(--accent);border-color:var(--accent)}
 .step small{color:var(--muted);font-size:12px}
+.sizes{grid-column:2/4;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px;font-size:13px;color:var(--muted)}
+.sizes select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:5px 6px}
+.sizes select.need{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 25%,transparent)}
 .pempty{color:var(--muted);text-align:center;padding:30px 0}
 .sum{padding:12px 16px;border-top:1px solid var(--line);background:var(--card);font-size:14px}
 .sum div{display:flex;justify-content:space-between;padding:2px 0}
@@ -325,6 +328,37 @@ let list = [];   // [{key: '<item index>|<SKU>', qty}]
 try { list = JSON.parse(localStorage.getItem(LKEY) || '[]').filter(x => x && x.key && x.qty > 0); } catch(e) { list = []; }
 function saveList(){ try { localStorage.setItem(LKEY, JSON.stringify(list)); } catch(e) {} }
 const mult = it => 1; // employees order single units; it.mult is shown as pack size only
+// Sizes: read from the product name, e.g. "(S-XL)", "(XXL)", "(YXS-YL)", "(S, L)", "(6-10)".
+// The catalogue prices bigger sizes on their own rows, so each row only offers its own sizes.
+const SCALE = ['YXS', 'YS', 'YM', 'YL', 'YXL', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
+const SIZE_PRICE = {'ORANGESR|XXXL': 16};   // from the catalogue: "ORANGESR (XXXL is $16.00)"
+function sizesFor(it){
+  if (!it || it.sz !== undefined) return it ? it.sz : null;
+  let out = null;
+  const name = it.name || '', m = name.match(/\(([^)]*)\)/), t = m ? m[1].replace(/\*/g, '').trim().toUpperCase() : '';
+  if (/wristband/i.test(name)) out = null;
+  else if (/reading glasses/i.test(name)) out = {label: 'Strength', opts: ['1.50', '2.00', '2.50']};
+  else if (/youth t-shirts$/i.test(name)) out = {label: 'Size', opts: ['YXS', 'YS', 'YM', 'YL']};
+  else if (/^[A-Z]+\s*-\s*[A-Z]+$/.test(t)){
+    const [a, b] = t.split(/\s*-\s*/).map(x => SCALE.indexOf(x));
+    if (a >= 0 && b >= a) out = {label: 'Size', opts: SCALE.slice(a, b + 1)};
+  } else if (/^[A-Z]+(\s*,\s*[A-Z]+)*$/.test(t) && t.split(/\s*,\s*/).every(x => SCALE.includes(x))) out = {label: 'Size', opts: t.split(/\s*,\s*/)};
+  else if (/^\d+\s*-\s*\d+$/.test(t)){
+    const [a, b] = t.split(/\s*-\s*/).map(Number), o = [];
+    for (let n = a; n <= b; n++) o.push(String(n));
+    out = {label: 'Size', opts: o};
+  }
+  return (it.sz = out);
+}
+// Keep one size slot per unit for sized products
+function fixSizes(x, f){
+  if (!f || f.free || !sizesFor(f.it)){ delete x.sizes; return; }
+  const o = sizesFor(f.it).opts, a = (x.sizes || []).map(z => o.includes(z) ? z : '').slice(0, x.qty);
+  while (a.length < x.qty) a.push(a.length && a[a.length - 1] ? a[a.length - 1] : '');
+  x.sizes = a;
+}
+const unitPrice = (f, size) => f.free ? 0 : (SIZE_PRICE[f.v.sku + '|' + size] ?? f.it.price ?? 0);
+const lineTotal = (x, f) => x.sizes ? x.sizes.reduce((a, z) => a + unitPrice(f, z), 0) : unitPrice(f) * x.qty;
 function lookup(key){
   const [i, sku] = key.split('|');
   if (i === 'free'){
@@ -397,11 +431,12 @@ function renderFree(){
           <button class="add" type="button" data-key="free|${esc(sku)}">+ Add</button></div>`; }).join('')}</div></div>`).join('');
 }
 function totals(){
-  const sub = list.reduce((a, x) => { const f = lookup(x.key); return a + (f ? (f.it.price || 0) * x.qty : 0); }, 0);
+  const sub = list.reduce((a, x) => { const f = lookup(x.key); return a + (f ? lineTotal(x, f) : 0); }, 0);
   const disc = Math.round(sub * STAFF.discount * 100) / 100, tot = Math.round((sub - disc) * 100) / 100;
   return {sub, disc, tot, left: Math.round((STAFF.allowance - tot) * 100) / 100, units: list.reduce((a, x) => a + x.qty, 0)};
 }
 function refreshList(){
+  list.forEach(x => fixSizes(x, lookup(x.key))); saveList();
   paintAll();
   const T = totals(), bar = $('#listbar');
   bar.classList.toggle('on', list.length > 0);
@@ -409,10 +444,13 @@ function refreshList(){
   $('#lines').innerHTML = list.length ? list.map(x => {
     const f = lookup(x.key); if (!f) return '';
     return `<div class="li" data-key="${esc(x.key)}">${f.v.img ? `<img src="${esc(f.v.img)}" alt="">` : '<div class="vph" style="width:48px;height:48px;grid-row:1/span 2">Free</div>'}
-      <div class="t">${f.free && !f.v.design ? esc(f.free.name) : esc(f.v.sku)}${f.v.design ? ' · ' + esc(f.v.design) : ''}<small>${f.free && !f.v.design ? 'Free add-on' : esc(f.it.name)}${f.free ? '' : ' · ' + money(f.it.price) + ' each'}</small></div>
-      <div class="lt">${f.free ? '<span class="free">Free</span>' : money((f.it.price || 0) * x.qty)}</div>
+      <div class="t">${f.free && !f.v.design ? esc(f.free.name) : esc(f.v.sku)}${f.v.design ? ' · ' + esc(f.v.design) : ''}<small>${f.free && !f.v.design ? 'Free add-on' : esc(f.it.name)}${f.free ? '' : ' · ' + money(f.it.price) + ' each' + Object.keys(SIZE_PRICE).filter(k => k.startsWith(f.v.sku + '|')).map(k => ', ' + k.split('|')[1] + ' ' + money(SIZE_PRICE[k])).join('')}</small></div>
+      <div class="lt">${f.free ? '<span class="free">Free</span>' : money(lineTotal(x, f))}</div>
       <div class="step"><span class="q"><button type="button" data-d="-1" aria-label="Less">&minus;</button><b>${x.qty}</b><button type="button" data-d="1" aria-label="More">+</button><button type="button" class="del" aria-label="Remove from list">Remove</button></span>
-      ${f.free ? (f.free.cap ? `<small>up to ${f.free.cap} combined</small>` : '') : mult(f.it) > 1 ? `<small>multiples of ${mult(f.it)}</small>` : ''}</div></div>`;
+      ${f.free ? (f.free.cap ? `<small>up to ${f.free.cap} combined</small>` : '') : mult(f.it) > 1 ? `<small>multiples of ${mult(f.it)}</small>` : ''}</div>
+      ${x.sizes ? `<div class="sizes"><span>${sizesFor(f.it).label}${x.qty > 1 ? 's' : ''}:</span>${x.sizes.map((z, k) =>
+        `<select data-k="${k}" aria-label="${sizesFor(f.it).label} for item ${k + 1}"${z ? '' : ' class="need"'}><option value="">Pick\u2026</option>${sizesFor(f.it).opts.map(o =>
+          `<option${o === z ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`).join('')}</div>` : ''}</div>`;
   }).join('') : '<p class="pempty">Your list is empty. Tap + Add on any design.</p>';
   $('#sum').innerHTML = `<div><span>Wholesale subtotal</span><span>${money(T.sub)}</span></div>
     <div><span>Staff discount (${STAFF.discount * 100}%)</span><span>&minus;${money(T.disc)}</span></div>
@@ -426,6 +464,8 @@ function listText(){
   const who = ($('#who').value || '').trim();
   const line = x => { const f = lookup(x.key); if (!f) return '';
     return f.free ? `${x.qty} x ${f.v.design ? f.v.sku + ' - ' + f.free.name + ' (' + f.v.design + ')' : f.free.name}`
+                  : x.sizes ? sizesFor(f.it).opts.filter(o => x.sizes.includes(o)).concat(x.sizes.includes('') ? [''] : []).map(o =>
+                      `${x.sizes.filter(z => z === o).length} x ${f.v.sku} - ${f.it.name}${f.v.design ? ' (' + f.v.design + ')' : ''} - ${sizesFor(f.it).label} ${o || 'NOT PICKED'}`).join('\n')
                   : `${x.qty} x ${f.v.sku} - ${f.it.name}${f.v.design ? ' (' + f.v.design + ')' : ''}`; };
   const paid = list.filter(x => !x.key.startsWith('free|')).map(line).filter(Boolean);
   const free = list.filter(x => x.key.startsWith('free|')).map(line).filter(Boolean);
@@ -437,7 +477,15 @@ async function copyText(txt){
     let ok = false; try { ok = document.execCommand('copy'); } catch(_) {} ta.remove(); return ok;
   }
 }
-function needName(){ if ($('#who').value.trim()) return false; $('#who').focus(); toast('Add your name first'); return true; }
+function needName(){ if (!$('#who').value.trim()){ $('#who').focus(); toast('Add your name first'); return true; } return needSizes(); }
+function needSizes(){
+  const n = list.reduce((a, x) => a + (x.sizes ? x.sizes.filter(z => !z).length : 0), 0);
+  if (!n) return false;
+  const sel = document.querySelector('#lines select.need');
+  if (sel){ sel.scrollIntoView({block: 'center', behavior: 'smooth'}); sel.focus(); }
+  toast(`Pick a size for ${n === 1 ? 'the last item' : 'all ' + n + ' items'} first`);
+  return true;
+}
 function openList(){ $('#drawer').classList.add('on'); refreshList(); }
 function closeList(){ $('#drawer').classList.remove('on'); }
 
@@ -617,6 +665,12 @@ $('#who').addEventListener('input', () => { try { localStorage.setItem(LKEY + '-
 $('#listbar').addEventListener('click', openList);
 $('#pclose').addEventListener('click', closeList);
 $('#drawer').addEventListener('click', e => { if (e.target.id === 'drawer') closeList(); });
+$('#lines').addEventListener('change', e => {
+  const sel = e.target.closest('select[data-k]'); if (!sel) return;
+  const x = list.find(y => y.key === sel.closest('.li').dataset.key); if (!x || !x.sizes) return;
+  x.sizes[+sel.dataset.k] = sel.value; saveList(); refreshList();
+  const next = document.querySelector('#lines select.need'); if (next && sel.value) next.focus();
+});
 $('#lines').addEventListener('click', e => {
   const del = e.target.closest('.del');
   if (del){ const key = del.closest('.li').dataset.key; list = list.filter(y => y.key !== key); saveList(); refreshList(); toast('Removed from list'); return; }
