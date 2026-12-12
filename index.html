@@ -331,7 +331,8 @@ const mult = it => 1; // employees order single units; it.mult is shown as pack 
 // Sizes: read from the product name, e.g. "(S-XL)", "(XXL)", "(YXS-YL)", "(S, L)", "(6-10)".
 // The catalogue prices bigger sizes on their own rows, so each row only offers its own sizes.
 const SCALE = ['YXS', 'YS', 'YM', 'YL', 'YXL', 'XS', 'S', 'M', 'L', 'XL', 'XXL', 'XXXL'];
-const SIZE_PRICE = {'ORANGESR|XXXL': 16};   // from the catalogue: "ORANGESR (XXXL is $16.00)"
+const SIZE_PRICE = {'ORANGESR|XXXL': 16, 'PINK|XXXL': 15};   // from the catalogue: "ORANGESR (XXXL is $16.00)", PINK "XXXL is $15.00"
+const EXTRA_SIZES = {PINK: ['XXXL']};   // sizes the catalogue notes beyond the range in the name
 function sizesFor(it){
   if (!it || it.sz !== undefined) return it ? it.sz : null;
   let out = null;
@@ -348,6 +349,7 @@ function sizesFor(it){
     for (let n = a; n <= b; n++) o.push(String(n));
     out = {label: 'Size', opts: o};
   }
+  if (out && it.v.length && it.v.every(v => EXTRA_SIZES[v.sku])) out.opts = out.opts.concat(EXTRA_SIZES[it.v[0].sku].filter(z => !out.opts.includes(z)));
   return (it.sz = out);
 }
 // Keep one size slot per unit for sized products
